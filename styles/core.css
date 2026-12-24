@@ -1,0 +1,61 @@
+/* Trimmed copy of the shared component core: base, focus, button, field, alert. */
+
+:where(.ui) {
+  font-family: var(--font-family-sans);
+  color: var(--text);
+  line-height: var(--lineHeight-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- focus + motion primitives (apply everywhere) ------------------------ */
+:where(.ui *):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus-ring); /* ring follows radius */
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.ui *) { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
+
+/* --- Button -------------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 2.5rem; min-width: 2.5rem; padding: 0 var(--space-4);
+  font: inherit; font-weight: var(--fontWeight-semibold); font-size: var(--fontSize-sm);
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  background: var(--button-bg); color: var(--button-text); cursor: pointer;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-fast) var(--easing-out),
+              background-color var(--duration-fast) var(--easing-out);
+}
+.btn:hover { background: var(--button-bg-hover); }
+.btn:active { transform: scale(0.97); }            /* press feedback */
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn--secondary:hover { background: var(--surface-hover); }
+.btn--ghost { background: transparent; color: var(--text); }
+.btn--ghost:hover { background: var(--surface); }
+.btn--danger { background: var(--danger); color: var(--action-text); }
+
+/* --- Input + Field ------------------------------------------------------- */
+.field { display: grid; gap: var(--space-1); }
+.field > label { font-size: var(--fontSize-sm); font-weight: var(--fontWeight-medium); }
+.input {
+  font: inherit; font-size: 1rem;                  /* ≥16px: no iOS zoom */
+  min-height: 2.5rem; padding: 0 var(--space-3);
+  color: var(--text); background: var(--bg);
+  border: 1px solid var(--input-border); border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--easing-out);
+}
+.input::placeholder { color: var(--text-muted); }
+.input:hover { border-color: var(--border-strong); }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.field__error { font-size: var(--fontSize-sm); color: var(--danger-text); }
+
+/* --- Alert --------------------------------------------------------------- */
+.alert {
+  display: flex; gap: var(--space-3); padding: var(--space-4);
+  border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface);
+}
+.alert--danger { border-color: var(--danger); background: color-mix(in oklch, var(--danger) 10%, var(--bg)); }
+.alert__title { font-weight: var(--fontWeight-semibold); margin: 0 0 var(--space-1); }
+

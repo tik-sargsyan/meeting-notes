@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sprint-planning",
+    "title": "Sprint planning",
+    "notes": "Sprint 14 planning. Everyone here except Lilit.\nGoal for this sprint: new users finish signup without help.\nWe agreed to drop the dark theme from scope.\n@Davit fix the signup bug on Android by Wednesday\nLong talk about whether the email step can go last. Nobody objected.\n@Ani write the new copy for the email step\n@Davit add an event for each signup step\nTODO: ask legal if we still need the second checkbox\nNext check-in is Thursday.",
+    "taskCount": 4
+  },
+  {
+    "id": "pricing-sync",
+    "title": "Pricing sync",
+    "notes": "Pricing sync with sales and finance.\nThree plans confuse people. We want to test two.\n@Ani send the pricing draft by Friday\nFinance is fine with the test if it stops after 14 days.\n@Narek pull last quarter's upgrade numbers\nTODO: book five user interviews about pricing\n@Sona check the draft with the sales team\nAnnual plan stays as it is.",
+    "taskCount": 4
+  },
+  {
+    "id": "launch-review",
+    "title": "Launch review",
+    "notes": "Looking back at the calendar import launch.\nLaunch went out two days late because of the store review.\nSupport got 31 tickets in the first week. Most ask about time zones.\n@Gor add a time zone hint to the import screen\n@Mariam update the help article today\nTODO: decide who owns store submissions\nTODO: move the launch checklist to one place\n@Gor fix the duplicate events bug before the next release",
+    "taskCount": 5
+  },
+  {
+    "id": "customer-call",
+    "title": "Customer call",
+    "notes": "Call with a school that runs 12 evening classes.\nThey print the schedule every Monday and tape it to the door.\nMain pain: a teacher swaps a class and nobody hears about it.\nThey would pay for a message to parents.\n@Lilit send them the prototype link on Monday\n@Vahan write a one-page summary of the call\nTODO: find two more schools to talk to",
+    "taskCount": 3
+  },
+  {
+    "id": "design-critique",
+    "title": "Design critique",
+    "notes": "Critique of the new settings page.\nThe page reads well. The delete button is too close to save.\n@Mariam move the delete button to its own section\nDiscussed icons. Decision: keep text labels only.\n@Mariam check colour contrast on the disabled state\n@Aram build the page behind a flag\nNext critique: onboarding.",
+    "taskCount": 3
+  },
+  {
+    "id": "roadmap-review",
+    "title": "Roadmap review",
+    "notes": "Q1 roadmap with the leads.\nTwo bets make the cut: reminders and shared calendars.\nOffline mode moves to Q2. It needs its own research.\n@Ani write the PRD for reminders by 15 January\n@Hayk estimate shared calendars with the backend team\n@Narek set the baseline for weekly active teams\nTODO: tell support that offline mode moved\nLeads meet again in two weeks.",
+    "taskCount": 4
+  },
+  {
+    "id": "bug-triage",
+    "title": "Bug triage",
+    "notes": "Weekly triage. 18 open, 6 closed since last week.\nCrash on old tablets is back. It hits about 40 people a day.\n@Aram find the cause of the tablet crash today\n@Davit close the bugs we fixed in the last release\nSearch is slow only with more than 2,000 events. Low priority.\nTODO: add tablet testing to the release checklist\n@Sona reply to the three customers who reported the crash",
+    "taskCount": 4
+  },
+  {
+    "id": "team-demo",
+    "title": "Team demo",
+    "notes": "Friday demo. No decisions today.\nHayk showed shared calendars with live updates.\nLilit played two clips from the school interviews.\nGood questions about privacy between classes.\nWe ran out of time for the reminders prototype.\nSame time next week.",
+    "taskCount": 0
+  }
+]

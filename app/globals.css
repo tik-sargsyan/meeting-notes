@@ -1,0 +1,58 @@
+/* Theme: ink green plus two highlighter pens. Everything else comes from styles/. */
+:root {
+  --font-family-sans: var(--font-page), system-ui, sans-serif;
+  --action: oklch(0.42 0.085 165);
+  --action-hover: oklch(0.36 0.075 165);
+  --focus-ring: oklch(0.55 0.11 165);
+  --text: oklch(0.25 0.025 165);
+  --text-muted: oklch(0.44 0.02 165);
+  --bg: oklch(0.995 0.002 165);
+  --surface: oklch(0.965 0.008 165);
+  --surface-hover: oklch(0.935 0.014 165);
+  --border: oklch(0.88 0.012 165);
+  --border-strong: oklch(0.6 0.02 165);
+  --pen-yellow: oklch(0.93 0.18 108);
+  --pen-pink: oklch(0.85 0.11 5);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+h1, h2, h3, p, ul { margin: 0; }
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-5) var(--space-16);
+  display: grid;
+  gap: var(--space-10);
+}
+
+.intro { display: grid; gap: var(--space-2); }
+.intro h1 { font-size: var(--fontSize-4xl); line-height: var(--lineHeight-tight); text-wrap: balance; }
+.intro p { font-size: var(--fontSize-lg); color: var(--text-muted); }
+
+.workspace { display: grid; gap: var(--space-10); align-items: start; }
+@media (min-width: 56rem) {
+  .workspace { grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+}
+
+.stack { display: grid; gap: var(--space-6); min-width: 0; }
+.stack-tight { display: grid; gap: var(--space-2); }
+.label { font-size: var(--fontSize-sm); font-weight: var(--fontWeight-medium); }
+.help { font-size: var(--fontSize-sm); color: var(--text-muted); }
+
+.samples { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.samples .btn[aria-pressed="true"] { border-color: var(--action); background: var(--surface-hover); }
+
+.notes { width: 100%; min-height: 20rem; padding: var(--space-3); line-height: var(--lineHeight-normal); resize: vertical; }
+.submit { justify-self: start; }
+
+h2 { font-size: var(--fontSize-2xl); line-height: var(--lineHeight-snug); }
+
+.owner { display: grid; gap: var(--space-2); }
+.owner h3 { font-size: var(--fontSize-xl); }
+.owner ul, .alert ul { padding-left: var(--space-5); display: grid; gap: var(--space-1); overflow-wrap: anywhere; }
+.alert ul { margin-top: var(--space-2); }
+
+mark { background: var(--pen-yellow); color: var(--text); padding: 0 var(--space-2); }
+.mark-missing { background: var(--pen-pink); }
