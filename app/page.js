@@ -2,12 +2,12 @@
 
 import { useRef, useState } from "react";
 import meetings from "../data/mock.json";
-import { findActionItems, NO_OWNER } from "../lib/parse";
+import { findActionItems, NO_OWNER, parseLine } from "../lib/parse";
 
 export default function Page() {
   const [notes, setNotes] = useState("");
   const [groups, setGroups] = useState(null); // null = not run yet
-  const resultHeading = useRef(null);
+  const boardTitle = useRef(null);
 
   function changeNotes(text) {
     setNotes(text);
@@ -17,7 +17,7 @@ export default function Page() {
   function handleSubmit(event) {
     event.preventDefault();
     setGroups(findActionItems(notes));
-    resultHeading.current.focus();
+    boardTitle.current.focus();
   }
 
   return (
@@ -27,80 +27,100 @@ export default function Page() {
         <p>Paste your notes. Get the action items, sorted by owner.</p>
       </header>
 
-      <div className="workspace">
-        <form onSubmit={handleSubmit} className="stack">
-          <div className="stack-tight" role="group" aria-labelledby="samples-label">
-            <p id="samples-label" className="label">Try a sample meeting</p>
-            <div className="samples">
-              {meetings.map((meeting) => (
-                <button
-                  key={meeting.id}
-                  type="button"
-                  className="btn btn--secondary"
-                  aria-pressed={notes === meeting.notes}
-                  onClick={() => changeNotes(meeting.notes)}
-                >
-                  {meeting.title}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="field">
-            <label htmlFor="notes">Meeting notes</label>
-            <textarea
-              id="notes"
-              className="input notes"
-              value={notes}
-              onChange={(event) => changeNotes(event.target.value)}
-              placeholder={"@Ani send the pricing draft by Friday\nTODO: book the user interviews"}
-              aria-describedby="notes-help"
-            />
-            <p id="notes-help" className="help">
-              Your notes stay in this browser. A refresh clears them.
-            </p>
-          </div>
-
-          <button className="btn submit">Find action items</button>
-        </form>
-
-        <section aria-labelledby="results-title" className="stack">
-          <h2 id="results-title" ref={resultHeading} tabIndex={-1}>Action items</h2>
-          <Results groups={groups} />
-        </section>
+      <div className="samples" role="group" aria-labelledby="samples-label">
+        <p id="samples-label" className="label">Sample meetings</p>
+        <div className="samples__list">
+          {meetings.map((meeting) => (
+            <button
+              key={meeting.id}
+              type="button"
+              className="btn btn--ghost"
+              aria-pressed={notes === meeting.notes}
+              onClick={() => changeNotes(meeting.notes)}
+            >
+              {meeting.title}
+            </button>
+          ))}
+        </div>
       </div>
+
+      <form onSubmit={handleSubmit} className="notes">
+        <label htmlFor="notes" className="label">Meeting notes</label>
+        <div className="sheet">
+          {groups && <HighlightedLines notes={notes} />}
+          <textarea
+            id="notes"
+            className="input"
+            value={notes}
+            onChange={(event) => changeNotes(event.target.value)}
+            placeholder="Paste your notes here, or pick a sample meeting."
+            aria-describedby="notes-help"
+          />
+          {/* Invisible copy of the text: it makes the sheet as tall as the notes. */}
+          <div className="sheet__copy" aria-hidden="true">{notes + "\n"}</div>
+        </div>
+        <div className="notes__actions">
+          <button className="btn">Find action items</button>
+          <p id="notes-help" className="help">Your notes stay in this browser. A refresh clears them.</p>
+        </div>
+      </form>
+
+      <section className="board" aria-labelledby="board-title">
+        <div className="board__content">
+          <h2 id="board-title" ref={boardTitle} tabIndex={-1}>{boardHeading(groups)}</h2>
+          {groups?.length ? <Owners groups={groups} /> : <Formats />}
+        </div>
+      </section>
     </main>
   );
 }
 
-function Results({ groups }) {
-  if (groups === null) {
-    return <p className="help">Pick a sample or paste notes, then click Find action items.</p>;
-  }
+function boardHeading(groups) {
+  if (groups === null) return "Action items";
+  const count = groups.flatMap((group) => group.tasks).length;
+  if (count === 0) return "No action items found";
+  return count === 1 ? "1 action item" : `${count} action items`;
+}
 
-  if (groups.length === 0) {
-    return (
-      <div className="alert">
-        <div>
-          <p className="alert__title">No action items found</p>
-          <p>Start a line with a name or with TODO:</p>
-          <ul>
-            <li><code>@Ani send the pricing draft by Friday</code></li>
-            <li><code>TODO: book the user interviews</code></li>
-          </ul>
-        </div>
-      </div>
-    );
-  }
+// Sits behind the textarea and draws the pen strokes on the action lines.
+function HighlightedLines({ notes }) {
+  return (
+    <div className="sheet__copy" aria-hidden="true">
+      {notes.split("\n").map((line, index) => {
+        const item = parseLine(line);
+        return (
+          <div key={index}>
+            {item ? <mark data-missing={item.owner === NO_OWNER}>{line}</mark> : line || "\u200b"}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
+function capitalize(text) {
+  return text[0].toUpperCase() + text.slice(1);
+}
+
+function Owners({ groups }) {
   return groups.map(({ owner, tasks }) => (
     <article key={owner} className="owner">
-      <h3>
-        <mark className={owner === NO_OWNER ? "mark-missing" : undefined}>{owner}</mark>
-      </h3>
+      <h3><mark data-missing={owner === NO_OWNER}>{owner}</mark></h3>
       <ul>
-        {tasks.map((task, index) => <li key={index}>{task}</li>)}
+        {tasks.map((task, index) => <li key={index}>{capitalize(task)}</li>)}
       </ul>
     </article>
   ));
+}
+
+function Formats() {
+  return (
+    <div className="formats">
+      <p>Start a line with @ and a name. Use TODO: when nobody owns it yet.</p>
+      <ul>
+        <li><mark>@Ani</mark> send the pricing draft by Friday</li>
+        <li><mark data-missing="true">TODO:</mark> book the user interviews</li>
+      </ul>
+    </div>
+  );
 }
